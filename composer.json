@@ -1,0 +1,15 @@
+{
+    "name": "joseuniversidad/cell-system",
+    "description": "Tienda de celulares CellStore (PHP + MySQL)",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-fileinfo": "*",
+        "ext-curl": "*",
+        "ext-json": "*"
+    }
+}

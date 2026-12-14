@@ -26,7 +26,8 @@ function db(): PDO
             ]);
         } catch (PDOException $ex) {
             http_response_code(500);
-            echo '<div style="font-family:sans-serif;max-width:640px;margin:60px auto;padding:24px;border:1px solid #f1c0c0;border-radius:12px;background:#fff5f5">'
+            echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><body style="margin:0;padding:16px">'
+               . '<div style="font-family:sans-serif;max-width:640px;margin:24px auto;padding:20px;word-break:break-word;border:1px solid #f1c0c0;border-radius:12px;background:#fff5f5;box-sizing:border-box">'
                . '<h2 style="margin-top:0">No se pudo conectar a la base de datos</h2>'
                . '<p>Revisa <code>config.php</code> y ejecuta <a href="' . BASE_URL . '/install.php">install.php</a>.</p>'
                . '<small>' . htmlspecialchars($ex->getMessage()) . '</small></div>';
