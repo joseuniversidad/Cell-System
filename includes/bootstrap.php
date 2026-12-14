@@ -10,6 +10,30 @@ if (session_status() === PHP_SESSION_NONE) {
 
 const UPLOAD_DIR = __DIR__ . '/../uploads';
 
+/**
+ * Restaura las imágenes de ejemplo (assets/img/{seed,photos,store}) en uploads/products
+ * con el mismo nombre que usa install.php (seed-<carpeta>-<archivo>).
+ * En hostings como Railway la carpeta uploads se vacía en cada despliegue;
+ * esto las vuelve a copiar automáticamente. Solo trabaja si falta la marca .seed-ok.
+ */
+function restore_seed_images(): void
+{
+    $dir = UPLOAD_DIR . '/products';
+    $mark = $dir . '/.seed-ok';
+    if (is_file($mark)) return;
+    foreach ([$dir, UPLOAD_DIR . '/receipts'] as $d) {
+        if (!is_dir($d)) @mkdir($d, 0775, true);
+    }
+    foreach (['seed', 'photos', 'store'] as $folder) {
+        foreach (glob(__DIR__ . '/../assets/img/' . $folder . '/*.{jpg,jpeg,png,webp,svg}', GLOB_BRACE) ?: [] as $src) {
+            $dst = $dir . '/seed-' . $folder . '-' . basename($src);
+            if (!is_file($dst)) @copy($src, $dst);
+        }
+    }
+    @file_put_contents($mark, date('c'));
+}
+restore_seed_images();
+
 // ------------------------------------------------------------
 //  Base de datos
 // ------------------------------------------------------------
