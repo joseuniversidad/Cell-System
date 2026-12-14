@@ -38,7 +38,7 @@ if ($disc > 0 && $p['type'] === 'celular' && $p['item_condition'] !== 'nuevo') {
       </div>
     <?php endif; ?>
 
-    <div class="pt-3">
+    <div class="mt-auto pt-3">
       <div class="price-row">
         <span class="price"><?= money($fp) ?></span>
         <?php if ($disc > 0): ?><span class="price-old"><?= money($p['price']) ?></span><?php endif; ?>
