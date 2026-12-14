@@ -22,19 +22,23 @@ if ($disc > 0 && $p['type'] === 'celular' && $p['item_condition'] !== 'nuevo') {
   <div class="body">
     <div class="eyebrow"><?= e($eyebrow) ?></div>
     <a href="<?= $link ?>" class="title mt-1"><?= e($p['name']) ?></a>
-    <div class="colors-slot mt-1"><?= $pColors ? color_dots($pColors) . '<span class="small text-muted ms-1">' . count($pColors) . ' color' . (count($pColors) > 1 ? 'es' : '') . '</span>' : '' ?></div>
+    <?php if ($pColors): ?>
+      <div class="colors-slot mt-1"><?= color_dots($pColors) . '<span class="small text-muted ms-1">' . count($pColors) . ' color' . (count($pColors) > 1 ? 'es' : '') . '</span>' ?></div>
+    <?php endif; ?>
     <div class="specs-line mt-1"><?= e($specLine ?: trim(($p['storage'] ?? '') . ' ' . ($p['color'] ?? ''))) ?></div>
-    <div class="battery-slot mt-1">
-      <?php if ($p['battery_health'] !== null && $p['type'] === 'celular' && (int)$p['battery_health'] < 100): $b = (int)$p['battery_health']; ?>
-        <span class="battery <?= battery_class($b) ?>" title="Salud de la batería">
-          <span class="bar"><span class="fill d-block" style="width:<?= $b ?>%"></span></span>Batería <?= $b ?>%
-        </span>
-      <?php elseif ($p['type'] === 'celular'): ?>
-        <span class="battery bat-good"><span class="bar"><span class="fill d-block" style="width:100%"></span></span>Batería 100%</span>
-      <?php else: ?>&nbsp;<?php endif; ?>
-    </div>
+    <?php if ($p['type'] === 'celular'): ?>
+      <div class="battery-slot mt-1">
+        <?php if ($p['battery_health'] !== null && (int)$p['battery_health'] < 100): $b = (int)$p['battery_health']; ?>
+          <span class="battery <?= battery_class($b) ?>" title="Salud de la batería">
+            <span class="bar"><span class="fill d-block" style="width:<?= $b ?>%"></span></span>Batería <?= $b ?>%
+          </span>
+        <?php else: ?>
+          <span class="battery bat-good"><span class="bar"><span class="fill d-block" style="width:100%"></span></span>Batería 100%</span>
+        <?php endif; ?>
+      </div>
+    <?php endif; ?>
 
-    <div class="mt-auto pt-2">
+    <div class="mt-auto pt-3">
       <div class="price-row">
         <span class="price"><?= money($fp) ?></span>
         <?php if ($disc > 0): ?><span class="price-old"><?= money($p['price']) ?></span><?php endif; ?>
