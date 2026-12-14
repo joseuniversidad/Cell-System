@@ -293,6 +293,36 @@ function spec_highlights(array $p, int $max = 4): array
     return array_slice($h, 0, $max);
 }
 
+/**
+ * Lista de características para la tarjeta de accesorios: [icono, texto], una por renglón.
+ * Usa la ficha técnica y luego "más características" (_extra) para completar.
+ */
+function card_features(array $p, int $max = 4): array
+{
+    $s = product_specs($p);
+    $order = [
+        'potencia' => 'bi-lightning-charge', 'conector' => 'bi-usb-c', 'longitud' => 'bi-rulers',
+        'conectividad' => 'bi-bluetooth', 'bateria' => 'bi-battery-full', 'funciones' => 'bi-stars',
+        'compatibilidad' => 'bi-phone', 'resistencia' => 'bi-droplet',
+    ];
+    $f = [];
+    foreach ($order as $k => $icon) {
+        $v = trim((string)($s[$k] ?? ''));
+        if ($v === '') continue;
+        if ($k === 'compatibilidad') $v = 'Para ' . $v;
+        if ($k === 'funciones') $v = trim(explode(',', $v)[0]);   // solo la función principal
+        if ($k === 'longitud' && preg_match('/^\d/', $v)) $v = 'Largo ' . $v;
+        $f[] = [$icon, $v];
+    }
+    foreach (preg_split('/\R/', (string)($s['_extra'] ?? '')) as $x) {
+        if (trim($x) !== '') $f[] = ['bi-check2', trim($x)];
+    }
+    if (!$f && !empty($p['includes'])) {
+        foreach (preg_split('/\R/', $p['includes']) as $x) if (trim($x) !== '') $f[] = ['bi-box-seam', 'Incluye ' . mb_strtolower(trim($x))];
+    }
+    return array_slice($f, 0, $max);
+}
+
 function whatsapp_link(string $text = ''): string
 {
     $n = preg_replace('/\D/', '', setting('whatsapp'));

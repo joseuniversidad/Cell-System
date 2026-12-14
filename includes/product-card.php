@@ -25,7 +25,15 @@ if ($disc > 0 && $p['type'] === 'celular' && $p['item_condition'] !== 'nuevo') {
     <?php if ($pColors): ?>
       <div class="colors-slot mt-1"><?= color_dots($pColors) . '<span class="small text-muted ms-1">' . count($pColors) . ' color' . (count($pColors) > 1 ? 'es' : '') . '</span>' ?></div>
     <?php endif; ?>
-    <div class="specs-line mt-1"><?= e($specLine ?: trim(($p['storage'] ?? '') . ' ' . ($p['color'] ?? ''))) ?></div>
+    <?php if ($p['type'] !== 'celular' && ($feats = card_features($p, $pColors ? 3 : 4))): ?>
+      <ul class="feat-mini mt-2">
+        <?php foreach ($feats as [$fi, $ft]): ?>
+          <li title="<?= e($ft) ?>"><i class="bi <?= e($fi) ?>"></i><span><?= e($ft) ?></span></li>
+        <?php endforeach; ?>
+      </ul>
+    <?php else: ?>
+      <div class="specs-line mt-1"><?= e($specLine ?: trim(($p['storage'] ?? '') . ' ' . ($p['color'] ?? ''))) ?></div>
+    <?php endif; ?>
     <?php if ($p['type'] === 'celular'): ?>
       <div class="battery-slot mt-1">
         <?php if ($p['battery_health'] !== null && (int)$p['battery_health'] < 100): $b = (int)$p['battery_health']; ?>

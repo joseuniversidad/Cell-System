@@ -558,3 +558,14 @@ img { max-width: 100%; }
 @media (min-width: 1400px) {
   .shelf { grid-auto-columns: calc((100% - 4 * 1.25rem) / 5); }
 }
+
+/* Características de accesorios en la tarjeta (una por renglón) */
+.feat-mini { list-style: none; padding: 0; margin-bottom: 0; display: grid; gap: .3rem; }
+.feat-mini li { display: flex; align-items: center; gap: .45rem; font-size: .82rem; color: var(--ink-2); min-width: 0; }
+.feat-mini li i { color: var(--muted); font-size: .9rem; flex-shrink: 0; width: 1rem; text-align: center; }
+.feat-mini li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 767.98px) {
+  .feat-mini { gap: .2rem; }
+  .feat-mini li { font-size: .74rem; gap: .35rem; }
+  .feat-mini li i { font-size: .8rem; }
+}
