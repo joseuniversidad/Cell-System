@@ -22,10 +22,11 @@ if ($disc > 0 && $p['type'] === 'celular' && $p['item_condition'] !== 'nuevo') {
   <div class="body">
     <div class="eyebrow"><?= e($eyebrow) ?></div>
     <a href="<?= $link ?>" class="title mt-1"><?= e($p['name']) ?></a>
-    <?php if ($pColors): ?>
-      <div class="colors-slot mt-1"><?= color_dots($pColors) . '<span class="small text-muted ms-1">' . count($pColors) . ' color' . (count($pColors) > 1 ? 'es' : '') . '</span>' ?></div>
+    <?php $showColors = display_colors($p, $pColors); if ($showColors): ?>
+      <div class="colors-slot mt-1"><?= color_dots($showColors) . '<span class="small text-muted ms-1">'
+        . (count($showColors) > 1 ? count($showColors) . ' colores' : e($showColors[0]['name'])) . '</span>' ?></div>
     <?php endif; ?>
-    <?php if ($p['type'] !== 'celular' && ($feats = card_features($p, $pColors ? 3 : 4))): ?>
+    <?php if ($p['type'] !== 'celular' && ($feats = card_features($p, $showColors ? 3 : 4))): ?>
       <ul class="feat-mini mt-2">
         <?php foreach ($feats as [$fi, $ft]): ?>
           <li title="<?= e($ft) ?>"><i class="bi <?= e($fi) ?>"></i><span><?= e($ft) ?></span></li>

@@ -732,6 +732,45 @@ function sync_color_stock(int $pid): void
 }
 
 /** Puntos de color para mostrar en tarjetas. */
+/** Tono aproximado a partir del nombre del color (español o inglés). */
+function color_hex_guess(string $name): string
+{
+    $n = mb_strtolower($name);
+    $map = [
+        'medianoche' => '#232a35', 'midnight' => '#232a35', 'grafito' => '#3a3a3c', 'graphite' => '#3a3a3c',
+        'titanio natural' => '#c2bcae', 'natural' => '#c2bcae', 'titanio azul' => '#3f4a5a', 'blue titanium' => '#3f4a5a',
+        'titanio negro' => '#2e2e30', 'titanium black' => '#2e2e30', 'titanio blanco' => '#e8e6e1', 'titanium gray' => '#8d8a84',
+        'azul hielo' => '#b9d3ee', 'azul marino' => '#1f2a44', 'celeste' => '#b9d3ee', 'lavanda' => '#c9bfe6', 'lavender' => '#c9bfe6',
+        'estelar' => '#f0ebe0', 'starlight' => '#f0ebe0', 'crema' => '#efe6d6', 'cream' => '#efe6d6', 'beige' => '#e8dcc6',
+        'negro' => '#1d1d1f', 'black' => '#1d1d1f', 'blanco' => '#f5f5f7', 'white' => '#f5f5f7',
+        'gris' => '#8d8a84', 'gray' => '#8d8a84', 'grey' => '#8d8a84', 'plata' => '#d9d9dc', 'silver' => '#d9d9dc', 'plateado' => '#d9d9dc',
+        'azul' => '#3d5a80', 'blue' => '#3d5a80', 'verde' => '#4b5d45', 'green' => '#4b5d45', 'menta' => '#bfe3cf', 'mint' => '#bfe3cf',
+        'rosado' => '#f4c7cd', 'rosa' => '#f4c7cd', 'pink' => '#f4c7cd', 'morado' => '#b8a6d9', 'violeta' => '#9b7fd1', 'purple' => '#b8a6d9',
+        'dorado' => '#e3cfa6', 'oro' => '#e3cfa6', 'gold' => '#e3cfa6', 'rojo' => '#b3202a', 'red' => '#b3202a',
+        'fucsia' => '#d6336c', 'coral' => '#f08070', 'turquesa' => '#3fb8af', 'teal' => '#3fb8af',
+        'amarillo' => '#f4d35e', 'yellow' => '#f4d35e', 'naranja' => '#f08a3c', 'orange' => '#f08a3c', 'cafe' => '#6f4e37', 'café' => '#6f4e37',
+    ];
+    foreach ($map as $k => $hex) {          // las claves de 2 palabras van primero en el arreglo
+        if (str_contains($n, $k)) return $hex;
+    }
+    return '#c7c7cc';
+}
+
+/**
+ * Colores para mostrar en la tarjeta: los registrados por color o, si no hay,
+ * los del campo de texto "color" (ej. "Negro" o "Negro, Blanco") con tono aproximado.
+ */
+function display_colors(array $p, array $dbColors): array
+{
+    if ($dbColors) return $dbColors;
+    $out = [];
+    foreach (preg_split('/\s*[,\/]\s*|\s+y\s+/u', trim((string)($p['color'] ?? ''))) as $name) {
+        if ($name === '') continue;
+        $out[] = ['name' => $name, 'hex' => color_hex_guess($name), 'stock' => (int)($p['stock'] ?? 1)];
+    }
+    return $out;
+}
+
 function color_dots(array $colors, int $max = 5): string
 {
     if (!$colors) return '';
