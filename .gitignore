@@ -1,0 +1,9 @@
+# Archivos subidos por usuarios (fotos de productos y comprobantes de pago)
+uploads/*
+!uploads/.htaccess
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
